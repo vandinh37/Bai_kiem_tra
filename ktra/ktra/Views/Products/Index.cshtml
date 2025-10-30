@@ -1,0 +1,63 @@
+﻿@model dynamic
+@using ktra.Models
+@{
+    ViewData["Title"] = "Danh sách sản phẩm";
+    var items = Model.Items as IEnumerable<Product>;
+    int pageNumber = Model.PageNumber;
+    int totalPages = Model.TotalPages;
+}
+
+<h2 class="text-center mb-4">📦 Danh sách sản phẩm</h2>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Thêm sản phẩm mới</a>
+</p>
+
+<table class="table table-bordered table-hover align-middle">
+    <thead class="table-dark">
+        <tr>
+            <th>Tên sản phẩm</th>
+            <th>Giá (VNĐ)</th>
+            <th>Số lượng</th>
+            <th>Mô tả</th>
+            <th class="text-center" style="width:180px">Hành động</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (items != null && items.Any())
+        {
+            foreach (var item in items)
+            {
+                <tr>
+                    <td>@item.Name</td>
+                    <td>@item.Price.ToString("N0")</td>
+                    <td>@item.Stock</td>
+                    <td>@item.Description</td>
+                    <td class="text-center">
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary">Sửa</a>
+                        <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-sm btn-info">Chi tiết</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Xóa</a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr><td colspan="5" class="text-center text-muted">Không có sản phẩm nào</td></tr>
+        }
+    </tbody>
+</table>
+
+@if (totalPages > 1)
+{
+    <nav class="mt-4">
+        <ul class="pagination justify-content-center">
+            @for (int i = 1; i <= totalPages; i++)
+            {
+                <li class="page-item @(i == pageNumber ? "active" : "")">
+                    <a class="page-link" asp-action="Index" asp-route-pageNumber="@i">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
